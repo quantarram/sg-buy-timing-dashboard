@@ -9,7 +9,7 @@ META = "https://api-production.data.gov.sg/v2/public/api/datasets/{id}/metadata"
 
 def fetch(dataset_id):
     """Return (DataFrame, metadata) for a data.gov.sg dataset id."""
-    for _ in range(10):
+    for _ in range(30):
         r = requests.get(POLL.format(id=dataset_id), timeout=60).json()
         if (r.get("data") or {}).get("status") == "DOWNLOAD_SUCCESS":
             break

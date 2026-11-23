@@ -11,7 +11,14 @@ SETS = {
     "bank_rates_monthly.csv": "d_5fe5a4bb4a1ecc4d8a56a095832e2b24",      # SORA, government bond and bill yields
 }
 for fn, i in SETS.items():
-    df, meta = datagov.fetch(i)
-    df.to_csv(os.path.join(ROOT, "data", fn), index=False)
+    path = os.path.join(ROOT, "data", fn)
+    try:
+        df, meta = datagov.fetch(i)
+    except Exception as e:  # a data.gov.sg export that never finishes must not stop the daily run
+        if not os.path.exists(path):
+            raise
+        print(f"{fn}: download failed ({e}); keeping the copy already in data/ (refreshed on the next run)")
+        continue
+    df.to_csv(path, index=False)
     print(f"{fn}: {df.shape}, source updated {str(meta.get('lastUpdatedAt'))[:10]}")
     time.sleep(3)
