@@ -1,7 +1,21 @@
 {
- "built": "2026-11-23 16:30 SGT",
+ "built": "2026-11-24 18:22 SGT",
  "active": {
-  "COE A": [],
-  "COE B": []
+  "COE A": [
+   {
+    "family": "spread",
+    "tau": 0,
+    "tail": "low",
+    "implied": "lower"
+   }
+  ],
+  "COE B": [
+   {
+    "family": "spread",
+    "tau": 0,
+    "tail": "low",
+    "implied": "higher"
+   }
+  ]
  }
 }

@@ -1,1 +1,3 @@
 id,logged,scope,family,tau,tail,implied,anchor,unit,anchor_value
+COE A|spread|0|low|2026-11,2026-11-24,COE A,spread,0,low,lower,2026-11,month,134550.50
+COE B|spread|0|low|2026-11,2026-11-24,COE B,spread,0,low,higher,2026-11,month,128967.00
