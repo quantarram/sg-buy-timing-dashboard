@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # a queued run must start from the latest main, not the commit it was queued on
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
