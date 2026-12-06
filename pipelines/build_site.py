@@ -123,8 +123,8 @@ badges = "".join(f'<div class="vbadge {TONE[v[1]]}"><span class="vl">Category {c
 badges += f'<div class="vbadge {TONE[VP[1]]}"><span class="vl">Property</span><span class="vt">{VP[0]}</span></div>'
 legend = "".join(f'<div>{pill(t, k)}</div><div>{d}</div>' for t, k, d in (
     ("WAIT &amp; WATCH", "neutral", "No registered condition with out-of-sample support is in its tail. No measured timing edge; the base rates apply."),
-    ("RISING PRESSURE", "warn", "A supported condition (today: a quota cut) is active and past data say the premium was more often in its top moves over the following 6 to 12 months."),
-    ("EASING PRESSURE", "good", "A supported condition points to a lower premium (none is supported at present, so this tier is unused)."),
+    ("RISING PRESSURE", "warn", "A supported condition (for example a quota cut, or the B/A spread when it points to a higher premium) is active and past data say the premium was more often in its top moves over the following 6 to 12 months."),
+    ("EASING PRESSURE", "good", "A supported condition points to a lower premium (for example the B/A spread, which points down for one category and up for the other)."),
     ("MIXED SIGNALS", "warn", "Active conditions point in opposite directions.")))
 asof = f'Latest bidding exercise: round {cards["A"]["rnd"]} of {cards["A"]["month"]} &middot; monthly series to {Q["A"].index[-1].strftime("%b %Y")} &middot; built {now.strftime("%d %b %Y %H:%M")} SGT'
 quota_cut_12 = WF.loc["ALL admitted", "lift"]
